@@ -85,3 +85,41 @@ events affecting papers that remain in the study are carried into
   and stand as recorded; outcomes from this date run under the
   clarified text and are identifiable from the draw-log dates (as in
   D-pre-2, safeguard 4).
+
+## D-pre-4 (2026-12-21): Worksheet dropdowns rejected TRUE and FALSE
+
+- Fault: on the worksheet's `Items` tab, the dropdowns of the four boolean
+  columns (`mendelian_segregation`, `exact_variant`,
+  `genetic_background_considered`, `cited_evidence`) rejected both listed
+  values with "Not in the enumeration". The template lists TRUE and FALSE as
+  text, while Google Sheets turns a picked value into a boolean, which does
+  not match the list. The annotator reported it on 2026-12-21 while
+  correcting the chen2026 H0.
+- Fix: the boolean cells are formatted as plain text. The study lead
+  confirmed on 2026-12-21, in a copy of the master sheet, that the
+  `mendelian_segregation` dropdown then accepts a value; the other three
+  columns use the same list and rule. The change is applied to
+  `templates/GEM_annotation_worksheet.xlsx`, and by hand to the shared master
+  sheet and the annotator's unsealed sheets. Columns, listed values and the
+  converter are unchanged, so `worksheet_version` stays 2.
+- Papers affected: every H0 begun before the fix, namely marques2025 (sealed,
+  S-1), boivin2026 and chen2026. All four columns are blank in all three, and
+  a blank does not show whether the annotator left the field empty by choice
+  or could not fill it.
+- Consequences:
+  1. boivin2026 and chen2026: before sealing, the annotator reviews these
+     four columns and enters the values that apply. The time is logged as
+     `correction`.
+  2. marques2025: the sealed H0 is not changed. Disagreements caused by
+     blanks in these columns are coded "other, with explanation" (§11.5,
+     worksheet fault), not against the annotator. Values first entered in
+     these columns at self-review are reported separately from self-review
+     changes (§11.8, question 4).
+  3. The annotator's message reporting the fault stated the values intended
+     for some of these fields in one chen2026 item. It reached the study lead
+     before that paper's canonical text was hashed (D-pre-2, safeguard 2).
+     The text is extracted mechanically with a pinned tool, so the message
+     cannot affect it.
+- AI use: the cause was traced with AI assistance (Claude Code) from the
+  template and from mechanical checks of the two worksheets with annotation
+  text masked.

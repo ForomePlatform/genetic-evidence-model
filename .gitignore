@@ -37,6 +37,10 @@ venv/
 # Local environment / secrets (direnv; may hold UMLS_API_KEY etc.)
 .envrc
 
+# Canonical texts of the study papers: publisher full text, not redistributed.
+# The .json beside each (hashes, tool version) is tracked.
+study/canonical/*.txt
+
 # Editors / OS
 .DS_Store
 Thumbs.db

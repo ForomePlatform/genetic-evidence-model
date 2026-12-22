@@ -196,6 +196,10 @@ install the converter with `pip install -e '.[xl]'`. The wrapper
 `scripts/study-convert.sh <paper-id> <pass>` applies the study layout's
 paths for you.
 
+`scripts/study-extract-text.py <paper-id> <paper.pdf>` extracts and hashes
+the canonical text of a study paper (evaluation protocol, Section 4). It
+needs the exact PyMuPDF version it names.
+
 Dependencies:
 
 ```

@@ -101,6 +101,16 @@ def test_template_matches_converter():
 
 # ---- a valid worksheet ------------------------------------------------------------------
 
+def test_boolean_cells_are_plain_text():
+    """Google Sheets turns a picked TRUE into a boolean, which its own dropdown then
+    rejects, unless the cell is plain text (study/DEVIATIONS.md, D-pre-4)."""
+    ws = openpyxl.load_workbook(TEMPLATE)["Items"]
+    columns = {c.value: c.column_letter for c in ws[1]}
+    for name in W.BOOL_COLS:
+        for row in range(3, ws.max_row + 1):
+            assert ws[f"{columns[name]}{row}"].number_format == "@", (name, row)
+
+
 def test_valid_worksheet_converts(tmp_path, monkeypatch, capsys):
     out, eff = _out(tmp_path), tmp_path / "processed" / "smith2024" / "h0" / "effort.csv"
     code, log = _run(monkeypatch, capsys, _filled(tmp_path), out, "--effort", str(eff))
