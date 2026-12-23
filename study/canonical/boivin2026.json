@@ -1,0 +1,159 @@
+{
+  "paper_id": "boivin2026",
+  "pdf": {
+    "sha256": "54b70b973549d951de341f0617c59b4ca9b59460a65c97f6739f1a19de53a55a",
+    "bytes": 4566413,
+    "pages": 27
+  },
+  "text": {
+    "sha256": "f80b736ba5ade4051610fa3222a635bc4f8af012b64ccc81e04541c8f9db82ef",
+    "chars": 114581
+  },
+  "tool": {
+    "name": "PyMuPDF",
+    "version": "1.28.2",
+    "flags": [
+      "TEXT_PRESERVE_LIGATURES",
+      "TEXT_PRESERVE_WHITESPACE",
+      "TEXT_MEDIABOX_CLIP"
+    ]
+  },
+  "extracted_at": "2026-12-22T03:48:53+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "label": "517",
+      "chars": 3361
+    },
+    {
+      "page": 2,
+      "label": "518",
+      "chars": 8859
+    },
+    {
+      "page": 3,
+      "label": "519",
+      "chars": 5654
+    },
+    {
+      "page": 4,
+      "label": "520",
+      "chars": 4403
+    },
+    {
+      "page": 5,
+      "label": "521",
+      "chars": 2523
+    },
+    {
+      "page": 6,
+      "label": "522",
+      "chars": 3127
+    },
+    {
+      "page": 7,
+      "label": "523",
+      "chars": 8685
+    },
+    {
+      "page": 8,
+      "label": "524",
+      "chars": 3857
+    },
+    {
+      "page": 9,
+      "label": "525",
+      "chars": 2410
+    },
+    {
+      "page": 10,
+      "label": "526",
+      "chars": 3218
+    },
+    {
+      "page": 11,
+      "label": "527",
+      "chars": 4521
+    },
+    {
+      "page": 12,
+      "label": "528",
+      "chars": 7654
+    },
+    {
+      "page": 13,
+      "label": "529",
+      "chars": 4270
+    },
+    {
+      "page": 14,
+      "label": "530",
+      "chars": 7472
+    },
+    {
+      "page": 15,
+      "label": "531",
+      "chars": 7945
+    },
+    {
+      "page": 16,
+      "label": "532",
+      "chars": 7377
+    },
+    {
+      "page": 17,
+      "label": "533",
+      "chars": 2600
+    },
+    {
+      "page": 18,
+      "label": "534",
+      "chars": 1029
+    },
+    {
+      "page": 19,
+      "label": "535",
+      "chars": 743
+    },
+    {
+      "page": 20,
+      "label": "536",
+      "chars": 1106
+    },
+    {
+      "page": 21,
+      "label": "537",
+      "chars": 1521
+    },
+    {
+      "page": 22,
+      "label": "538",
+      "chars": 1017
+    },
+    {
+      "page": 23,
+      "label": "539",
+      "chars": 1301
+    },
+    {
+      "page": 24,
+      "label": "540",
+      "chars": 1400
+    },
+    {
+      "page": 25,
+      "label": "541",
+      "chars": 6560
+    },
+    {
+      "page": 26,
+      "label": "542",
+      "chars": 5194
+    },
+    {
+      "page": 27,
+      "label": "543",
+      "chars": 6748
+    }
+  ]
+}

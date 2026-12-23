@@ -1,0 +1,124 @@
+{
+  "paper_id": "chen2026",
+  "pdf": {
+    "sha256": "dd14bf2459b86450c071e1f6bf3544f7d5a6eff430c35137df75567467d3de71",
+    "bytes": 6840686,
+    "pages": 20
+  },
+  "text": {
+    "sha256": "71ff167024fcf158e0818be0fe13934da8ea898f9d6301ac217a7a9bb16df04a",
+    "chars": 95791
+  },
+  "tool": {
+    "name": "PyMuPDF",
+    "version": "1.28.2",
+    "flags": [
+      "TEXT_PRESERVE_LIGATURES",
+      "TEXT_PRESERVE_WHITESPACE",
+      "TEXT_MEDIABOX_CLIP"
+    ]
+  },
+  "extracted_at": "2026-12-22T03:54:02+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "label": "1585",
+      "chars": 863
+    },
+    {
+      "page": 2,
+      "label": "1586",
+      "chars": 5874
+    },
+    {
+      "page": 3,
+      "label": "1587",
+      "chars": 6539
+    },
+    {
+      "page": 4,
+      "label": "1588",
+      "chars": 6783
+    },
+    {
+      "page": 5,
+      "label": "1589",
+      "chars": 6546
+    },
+    {
+      "page": 6,
+      "label": "1590",
+      "chars": 2691
+    },
+    {
+      "page": 7,
+      "label": "1591",
+      "chars": 3157
+    },
+    {
+      "page": 8,
+      "label": "1592",
+      "chars": 3293
+    },
+    {
+      "page": 9,
+      "label": "1593",
+      "chars": 5020
+    },
+    {
+      "page": 10,
+      "label": "1594",
+      "chars": 2932
+    },
+    {
+      "page": 11,
+      "label": "1595",
+      "chars": 1890
+    },
+    {
+      "page": 12,
+      "label": "1596",
+      "chars": 6150
+    },
+    {
+      "page": 13,
+      "label": "1597",
+      "chars": 803
+    },
+    {
+      "page": 14,
+      "label": "1598",
+      "chars": 6346
+    },
+    {
+      "page": 15,
+      "label": "1599",
+      "chars": 6125
+    },
+    {
+      "page": 16,
+      "label": "1600",
+      "chars": 6204
+    },
+    {
+      "page": 17,
+      "label": "1601",
+      "chars": 5980
+    },
+    {
+      "page": 18,
+      "label": "1602",
+      "chars": 6983
+    },
+    {
+      "page": 19,
+      "label": "1603",
+      "chars": 7121
+    },
+    {
+      "page": 20,
+      "label": "1604",
+      "chars": 4472
+    }
+  ]
+}

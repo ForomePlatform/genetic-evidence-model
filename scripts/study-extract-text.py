@@ -19,7 +19,9 @@ Writes, under study/canonical/:
                    separated by one form feed, so page N of the PDF is
                    text.split("\\f")[N - 1].
   <paper-id>.json  SHA-256 of the PDF and of the text, the tool version and
-                   flags, and each page's PDF number and printed label.
+                   flags, and each page's number and label in the PDF. The
+                   label often differs from the number printed on the page
+                   (an unnumbered cover shifts it), so use the page number.
 
 The .txt is git-ignored, since not every paper's licence allows
 redistribution; the .json is committed. Nothing is ever overwritten: running
@@ -166,7 +168,7 @@ def main():
 
     labels = [p["label"] for p in pages if p["label"]]
     print(f"{status} {txt.relative_to(ROOT)} and {manifest.relative_to(ROOT)}")
-    print(f"  {len(pages)} pages, {len(text)} characters, printed page labels: "
+    print(f"  {len(pages)} pages, {len(text)} characters, PDF page labels: "
           + (f"{labels[0]} to {labels[-1]}" if labels else "none in this PDF"))
     print(f"  PDF  sha256 {record['pdf']['sha256']}")
     print(f"  text sha256 {record['text']['sha256']}")

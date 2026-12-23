@@ -123,3 +123,27 @@ events affecting papers that remain in the study are carried into
 - AI use: the cause was traced with AI assistance (Claude Code) from the
   template and from mechanical checks of the two worksheets with annotation
   text masked.
+- Correction (2026-12-22): "Fix" above says the plain-text format was applied
+  to the annotator's unsealed sheets. In the chen2026 sheet it was applied
+  only to the cells the annotator then filled; its `cited_evidence` column,
+  and all four columns of the boivin2026 sheet, kept the old format.
+- Outcome of consequence 1 (2026-12-22):
+  - boivin2026: the sheet was not edited. `mendelian_segregation`,
+    `exact_variant` and `genetic_background_considered` apply to none of its
+    items.
+  - chen2026: these three columns are filled on every item they apply to
+    (GE-1 for the first two, GE-2 to GE-7 for the third). In the same
+    8-minute `correction` sitting the annotator also made edits beyond the
+    four columns the study lead had asked about: `penetrance` and
+    `environmental_factors` filled on GE-2 to GE-7, `penetrance` cleared on
+    GE-1, and `notes_uncertainties` revised on GE-2. The `Omitted Dimensions`
+    tab went from three rows to one, after the study lead asked for notes
+    about the dropdown error to be removed.
+  - Both papers: `cited_evidence` is blank on every item. Asked whether that
+    was correct or another worksheet fault, the annotator confirmed on
+    2026-12-22 that blank is correct.
+- AI use (2026-12-22): Claude Code compared the sheets before and after the
+  corrections with annotation text masked, then exported, converted and
+  validated the final versions. While the converted files were being checked,
+  the opening lines of the first candidate extension of each paper appeared
+  in its output. Both canonical texts had been hashed by then.
