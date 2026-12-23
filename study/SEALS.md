@@ -33,3 +33,65 @@ Verify any listed file with: `git cat-file blob <blob-id> | shasum -a 256`.
   to the export locally; the source Google Sheet remains version 1 and
   carries identical annotation content, verified cell by cell against
   the live sheet on 2026-10-15.
+
+## S-2: boivin2026 H0 (manual annotation, first pass)
+
+- Sealed: 2026-12-23 00:05:26 EST by the study lead.
+- Seal commit: 0f0dcd5f3418d0cbf2be08d271cf4ce2df46c56c
+- Tag: `study-boivin2026-h0` (annotated)
+- Paper: Boivin et al. 2026, Nat Genet 58(3):517-529
+  (doi:10.1038/s41588-026-02507-z); typical-stratum paper, slot A1.
+- Converter: worksheet_to_yaml v2.0, 0 errors, 0 warnings.
+- Validation: gem-validate PASS (all annotations conform to the SHACL
+  shapes), 2026-12-22.
+- Files (git blob id; sha256 of blob content):
+  - `study/processed/boivin2026/h0/effort.csv`
+    blob `5e14d659b38a86b76372bea9cc4a27dbfa360814`
+    sha256 `18bd69fea31750b61513ab75bf180356293605ffeedb2ad7d3a3a263c2fa74f6`
+  - `study/processed/boivin2026/h0/h0.yaml`
+    blob `e9ea0d63ce0cbefa43dec8721b6c722797586d1f`
+    sha256 `aaa43a7b7373b072f4bc9dd9f564d6098c78d6e41de46e6adfadf020d5323867`
+  - `study/raw/boivin2026/h0.xlsx`
+    blob `5fda0e499bf879e62a0007910923cdd361b5a264`
+    sha256 `06b104da5cfd9d0560784191436209c44603c0f4bb45e6d2b56f3e3722ea48da`
+- Note: Page values are printed journal pages, as the annotator confirmed on
+  2026-12-22; PDF page = printed page - 516.
+  The export was taken from the annotator's Google Sheet through the
+  Drive connector on 2026-12-22, after the annotator's last
+  confirmation. Claude Code exported, converted and validated the
+  files and made the seal commit at the study lead's request.
+  Before sealing, a script looked up the key phrases in the canonical
+  text. Only counts were reported to the study lead, and no result
+  was passed to the annotator.
+  See study/DEVIATIONS.md, D-pre-4, for the TRUE/FALSE columns.
+
+## S-3: chen2026 H0 (manual annotation, first pass)
+
+- Sealed: 2026-12-23 00:05:26 EST by the study lead.
+- Seal commit: c04b70b0af478ac8c88c05d9c8ffaa9755a4b31d
+- Tag: `study-chen2026-h0` (annotated)
+- Paper: Chen et al. 2026, Am J Hum Genet 113(8):1585-1603
+  (doi:10.1016/j.ajhg.2026.07.002); typical-stratum paper, slot A2.
+- Converter: worksheet_to_yaml v2.0, 0 errors, 0 warnings.
+- Validation: gem-validate PASS (all annotations conform to the SHACL
+  shapes), 2026-12-22.
+- Files (git blob id; sha256 of blob content):
+  - `study/processed/chen2026/h0/effort.csv`
+    blob `2cea2341707b934826b603cd8d7351513f44865f`
+    sha256 `7900fc30ad965aa56480ac1f9c4ea77d0ef7f2b7deea31b9ade3e85de648e8dc`
+  - `study/processed/chen2026/h0/h0.yaml`
+    blob `406d4451c7e1fd757d9e9580b8e5a772fb89e9dc`
+    sha256 `6d2758663b35408deafecf34bb2e9fab2567f784b98955d7074158d86e424b8a`
+  - `study/raw/chen2026/h0.xlsx`
+    blob `2d9fcb0e315a217549627b60ad18a618a14be549`
+    sha256 `0f5f15af09c152c73d91666cc5f1f921d3c8ada47a006be21b71f952673289ea`
+- Note: Page values are printed journal pages, as the annotator confirmed on
+  2026-12-22; PDF page = printed page - 1583.
+  The export was taken from the annotator's Google Sheet through the
+  Drive connector on 2026-12-22, after the annotator's last
+  confirmation. Claude Code exported, converted and validated the
+  files and made the seal commit at the study lead's request.
+  Before sealing, a script looked up the key phrases in the canonical
+  text. Only counts were reported to the study lead, and no result
+  was passed to the annotator.
+  See study/DEVIATIONS.md, D-pre-4, for the TRUE/FALSE columns.
