@@ -95,3 +95,44 @@ Verify any listed file with: `git cat-file blob <blob-id> | shasum -a 256`.
   text. Only counts were reported to the study lead, and no result
   was passed to the annotator.
   See study/DEVIATIONS.md, D-pre-4, for the TRUE/FALSE columns.
+
+## S-4: ramkhalawan2026 H0 (manual annotation, first pass)
+
+- Sealed: 2026-12-29 21:53:25 EST by the study lead.
+- Seal commit: 58472b9495194fce14198f2fd0a02552da43bddd
+- Tag: `study-ramkhalawan2026-h0` (annotated)
+- Paper: Ramkhalawan et al. 2026, HGG Adv 7(3):100631
+  (doi:10.1016/j.xhgg.2026.100631); typical-stratum paper, slot B1.
+- Converter: worksheet_to_yaml v2.0, 0 errors, 0 warnings.
+- Validation: gem-validate PASS (all annotations conform to the SHACL
+  shapes), 2026-12-29.
+- Files (git blob id; sha256 of blob content):
+  - `study/processed/ramkhalawan2026/h0/effort.csv`
+    blob `066fbff096a7748afb485ac544d506b462e0111a`
+    sha256 `3d92fb2782b9327b97437146e269d416db6655e17ad28598f4dd91a2171d8dca`
+  - `study/processed/ramkhalawan2026/h0/h0.yaml`
+    blob `fcabc54df3373a8cc90e2193993549cc4061e669`
+    sha256 `fe8862cdcd60f687062ccba4739c750f63b5b1f27e1530373da6b9d967b3ebee`
+  - `study/raw/ramkhalawan2026/h0.xlsx`
+    blob `1eec291d3dadba40cbc8d50ea33b69019d8a0958`
+    sha256 `00afcf4f47f8629f1d60781d70405cb600981d5f88a95a860b90fb70f874bf91`
+- Note: Page values need no conversion: in this paper the printed page
+  number equals the PDF page position on all 12 pages.
+  The export was taken from the annotator's Google Sheet through the
+  Drive connector on 2026-12-29. The sheet was last changed on
+  2026-12-28, before the annotator's message submitting it, and had
+  not changed when checked again after the seal commit. Claude Code
+  exported, converted and validated the files; the study lead made the
+  seal commit.
+  The canonical text record (study/canonical/ramkhalawan2026.json,
+  commit c3689d8a9cdf3fc8c076cf769f7b498333f46da6) was made by Claude
+  Code, which ran scripts/study-extract-text.py on the paper's PDF
+  after finding that the study lead's run of the script had used the
+  boivin2026 PDF by mistake. The record from that run was never
+  committed. The study lead committed the new record.
+  Before sealing, a script looked up the key phrases in the canonical
+  text. Only counts were reported to the study lead, and no result was
+  passed to the annotator.
+  The fault in study/DEVIATIONS.md, D-pre-4, does not affect this
+  sheet: its four TRUE/FALSE columns have the plain-text format and
+  are filled on every item they apply to.
