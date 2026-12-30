@@ -9,6 +9,8 @@ reproduce exactly those exports.
 from __future__ import annotations
 
 import datetime
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -287,3 +289,56 @@ def test_effort_date_with_a_time_of_day_does_not_crash(tmp_path, monkeypatch, ca
         e.cell(row=3, column=_col(e, "date"), value=datetime.datetime(2026, 9, 1, 14, 30))
     code, log = _run(monkeypatch, capsys, _filled(tmp_path, timed), _out(tmp_path))
     assert code == 0, log
+
+
+# ---- the same worksheet gives the same bytes (study/DEVIATIONS.md, D-pre-5) -------------
+
+def _boolean_headers():
+    """The TRUE/FALSE columns in the template's own left-to-right order."""
+    headers = [c.value for c in openpyxl.load_workbook(TEMPLATE)["Items"][1]]
+    return [h for h in headers if h in W.BOOL_COLS]
+
+
+def _set_booleans(value):
+    def mutate(wb):
+        it = wb["Items"]
+        for name in W.BOOL_COLS:
+            it.cell(row=3, column=_col(it, name), value=value)
+    return mutate
+
+
+def test_boolean_columns_are_ordered_as_in_the_worksheet():
+    """A set here made the order of the TRUE/FALSE fields change from run to run."""
+    assert isinstance(W.BOOL_COLS, tuple)
+    assert len(W.BOOL_COLS) == 4 and len(set(W.BOOL_COLS)) == 4
+    assert _boolean_headers() == list(W.BOOL_COLS)
+
+
+def test_output_bytes_do_not_depend_on_the_hash_seed(tmp_path):
+    """Each Python process orders a set of strings by its own hash seed, so the converter
+    runs in fresh processes with different seeds and must write the same bytes in each."""
+    worksheet = _filled(tmp_path, _set_booleans("TRUE"))
+    runs = []
+    for seed in ("0", "1", "2", "3"):
+        out = tmp_path / f"seed{seed}" / "smith2024" / "h0" / "h0.yaml"
+        runs.append((out, subprocess.Popen(
+            [sys.executable, W.__file__, str(worksheet), str(out),
+             "--effort", str(out.with_name("effort.csv"))],
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+    written = set()
+    for out, process in runs:
+        log = process.communicate()[0]
+        assert process.returncode == 0, log
+        written.add((out.read_bytes(), out.with_name("effort.csv").read_bytes()))
+    assert len(written) == 1
+    item = yaml.safe_load(written.pop()[0])["evidence"][0]
+    assert [k for k in item if k in W.BOOL_COLS] == _boolean_headers()
+    assert all(item[k] is True for k in W.BOOL_COLS)
+
+
+def test_boolean_errors_are_reported_in_worksheet_order(tmp_path, monkeypatch, capsys):
+    code, log = _run(monkeypatch, capsys, _filled(tmp_path, _set_booleans("maybe")), _out(tmp_path))
+    assert code == 1
+    assert [line for line in log.splitlines() if "is not TRUE/FALSE" in line] == [
+        f"ERROR: GE-1.{name}: 'maybe' is not TRUE/FALSE" for name in _boolean_headers()]

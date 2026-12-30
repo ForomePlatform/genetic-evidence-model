@@ -147,3 +147,56 @@ events affecting papers that remain in the study are carried into
   validated the final versions. While the converted files were being checked,
   the opening lines of the first candidate extension of each paper appeared
   in its output. Both canonical texts had been hashed by then.
+
+## D-pre-5 (2026-12-29): Converter wrote the TRUE/FALSE fields in a varying order
+
+- Fault: the worksheet converter, version 2.0, wrote the four boolean fields
+  of an evidence item (`mendelian_segregation`, `exact_variant`,
+  `genetic_background_considered`, `cited_evidence`) in an order that changed
+  from run to run. It held their names in a Python set, and the order of a
+  set of strings differs between Python processes. For an item with two or
+  more of these fields, the same export therefore did not always give the
+  same bytes. Protocol §8.2 says the converter creates YAML
+  deterministically. Version 2.0 did not meet this at the level of bytes,
+  although every file it wrote records `deterministic: true`. The fault was
+  found on 2026-12-29, when the sealed ramkhalawan2026 export was converted
+  again to check the seal: 12 runs with different hash seeds gave 8
+  different files.
+- What did not vary: the values. Every run gave the same content once the
+  YAML was parsed, and the same `effort.csv` byte for byte. The order of the
+  keys of a YAML mapping carries no meaning, and the validator reads fields
+  by name.
+- Fix (2026-12-30): the names are held in a tuple, in worksheet column order,
+  and the fields are written in that order. The converter version is now
+  2.1, so the provenance of a file shows which converter wrote it. A test
+  converts one worksheet in separate Python processes with different hash
+  seeds and requires identical bytes. The converter is frozen at the study
+  tag (§4, item 9); this change is made before the tag.
+- Papers affected: the four sealed H0 files, all written by version 2.0.
+  - chen2026 (S-3) has one item with two or more of these fields, and
+    ramkhalawan2026 (S-4) has six. Converting either export again with
+    version 2.0 can give a YAML that differs from the sealed one in more
+    than the conversion date. It did so in 8 of 12 runs for chen2026 and in
+    11 of 12 for ramkhalawan2026.
+  - marques2025 (S-1) and boivin2026 (S-2) have no such item. For them
+    version 2.0 gives the sealed bytes on every run, apart from the
+    conversion date.
+- Consequences:
+  1. No sealed file is changed. The hashes in `study/SEALS.md` are hashes of
+     the stored files and remain valid.
+  2. A sealed YAML is checked against its sealed export by parsed content,
+     not by bytes (`docs/WORKSHEET_SOP.md`, "Sealing"). On 2026-12-30 each of
+     the four sealed exports was converted again 12 times with version 2.0
+     and 12 times with version 2.1, each run with a different hash seed.
+     Every run gave the content of the sealed YAML, apart from the
+     conversion date and the converter version, and an `effort.csv`
+     identical to the sealed one.
+  3. Later passes are converted with version 2.1. A text comparison of a
+     later YAML with the H0 of the same paper can show these fields in a
+     different order for chen2026 and ramkhalawan2026; that is not a change
+     made by the annotator.
+- AI use: Claude Code found the fault while checking the S-4 seal, made the
+  fix and ran the re-conversions. They wrote copies of the sealed exports
+  and of the converted files to a scratch directory outside the repository,
+  deleted afterwards. The checks printed counts, dates and converter
+  versions, and no annotation content.

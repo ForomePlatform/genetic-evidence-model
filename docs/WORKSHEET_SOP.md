@@ -151,6 +151,14 @@ Here `<pass>` is the pass name from the table in
 
 The converter is deterministic. It does not use AI and does not make annotation decisions.
 
+On one installation, the same export always gives the same YAML and the
+same effort CSV, byte for byte. The one exception is the date of the run:
+the YAML records it as `converted_at`, and uses it as `annotated_at` when
+`annotation_finished` is blank. A different converter version can change
+the bytes (2.0 and 2.1 record different versions, and 2.0 wrote the
+TRUE/FALSE fields in no fixed order), and so can a different version of
+Python or of its libraries.
+
 It converts values entered or selected by the annotator into repository YAML. It records the `Paper` tab's `pass_code`, `protocol_version` and `worksheet_version` in the YAML's provenance. When `--effort` is given and the conversion succeeds, it also copies the worksheet's `Effort` tab, as typed, into that CSV, replacing any file already there; each row is prefixed with `paper_id`, `pass_code` and `annotator`, so the CSV carries every field of protocol §10. It checks that:
 
 - values selected from controlled lists match the workbook’s `Enums` sheet;
@@ -316,6 +324,46 @@ hashes. Concretely, for a pass:
 A recorded hash can be verified later, on any platform, with
 `git hash-object <file>`; for a stronger digest alongside git's, record
 `git cat-file blob <hash> | shasum -a 256` for each listed hash.
+
+To check that a sealed YAML and effort CSV follow from their sealed
+export, convert the export again into a new scratch directory and compare
+the parsed content of the YAML, not its bytes. The bytes differ in the
+conversion date, and in `annotated_at` where it defaulted to that date.
+For a YAML written by converter 2.0 they also differ in the converter
+version, and can differ in the order of an item's TRUE/FALSE fields
+(`study/DEVIATIONS.md`, D-pre-5). Do not run `scripts/study-convert.sh`
+for this check: it writes over the stored files.
+
+```shell
+tmp=$(mktemp -d)
+gem-worksheet-to-yaml study/raw/<paper-id>/<pass>.xlsx "$tmp/recheck.yaml" \
+    --effort "$tmp/effort.csv" &&
+diff -q --strip-trailing-cr "$tmp/effort.csv" \
+    study/processed/<paper-id>/<pass>/effort.csv &&
+python3 - "$tmp/recheck.yaml" study/processed/<paper-id>/<pass>/<pass>.yaml <<'EOF' || echo "CHECK FAILED"
+import sys, yaml
+docs = [yaml.safe_load(open(path, encoding="utf-8")) for path in sys.argv[1:]]
+for doc in docs:
+    provenance = doc["provenance"]
+    conversion = provenance["conversion"]
+    conversion.pop("version", None)
+    converted_at = conversion.pop("converted_at", None)
+    # A defaulted annotated_at is the conversion date, so it differs as well.
+    if (conversion.get("annotated_at_defaulted")
+            and provenance.get("annotated_at") == converted_at):
+        provenance.pop("annotated_at")
+dumps = [yaml.safe_dump(doc, sort_keys=True) for doc in docs]
+print("same content" if dumps[0] == dumps[1] else "CONTENT DIFFERS")
+EOF
+rm -rf "$tmp"
+```
+
+The check passes only if it prints `same content`. It prints
+`CONTENT DIFFERS` when the YAML content differs, and `CHECK FAILED` when
+the conversion fails, the effort CSV differs or the comparison cannot run.
+The scratch directory holds a copy of the annotation, so the last line
+removes it. If the shell does not find `gem-worksheet-to-yaml`, activate
+the environment from [Prerequisites](#prerequisites).
 
 During the study:
 

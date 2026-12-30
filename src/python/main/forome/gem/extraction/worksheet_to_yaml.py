@@ -47,8 +47,11 @@ ENUM_OF = {
     "measurement_target_1": "MEASUREMENT_TARGET", "measurement_target_2": "MEASUREMENT_TARGET",
     "gene_relation": "GENE_RELATION",
 }
-BOOL_COLS = {"mendelian_segregation", "exact_variant", "genetic_background_considered",
-             "cited_evidence"}
+# A tuple, in worksheet column order: these fields are written to the YAML, and their
+# errors reported, in this order. As a set the order changed from run to run, so the
+# same worksheet gave different bytes (study/DEVIATIONS.md, D-pre-5).
+BOOL_COLS = ("mendelian_segregation", "exact_variant", "genetic_background_considered",
+             "cited_evidence")
 FREE_SINGLE = ["primary_method", "method_detail", "credibility_comment", "organism",
                "specificity_of_phenotype", "knockout_type", "mode_of_inheritance",
                "subdomain", "penetrance", "environmental_factors", "gene_relation",
@@ -58,7 +61,9 @@ ALWAYS_REQUIRED = ["label", "knowledge_domain_1", "method_1", "target_type", "ta
 # Identifier columns are text. Google Sheets exports a typed 1 as the number 1.0,
 # so without this an id typed as 1 on one sheet never matches a reference to it.
 ID_COLS = {"item_id", "ce_id"}
-CONVERTER_VERSION = "2.0"
+# 2.1: the TRUE/FALSE fields are written in a fixed order (BOOL_COLS above); the content
+# written is the same as in 2.0.
+CONVERTER_VERSION = "2.1"
 # Worksheet revisions this converter reads (the Paper tab's worksheet_version).
 SUPPORTED_WORKSHEET_VERSIONS = {"2"}
 # EVALUATION_PROTOCOL section 8: manual pass codes and the output each produces.
