@@ -200,3 +200,92 @@ events affecting papers that remain in the study are carried into
   and of the converted files to a scratch directory outside the repository,
   deleted afterwards. The checks printed counts, dates and converter
   versions, and no annotation content.
+
+## D-pre-6 (2026-12-30): The annotator records the printed page number
+
+- Rule: `protocols/PROTOCOL.md` §4.1 defines `page` as "the page number in
+  the source PDF (1-indexed)", that is, the position of the page in the PDF
+  file. The AI annotation instructions apply this definition
+  (`protocols/PROTOCOL_AUTONOMOUS.md` §3.4), and the four AI exemplars of
+  the evaluation protocol (§4, item 3) record positions.
+- What happened: in the sealed H0 of marques2025 (S-1), boivin2026 (S-2) and
+  chen2026 (S-3), every `page` value is the number printed on the journal
+  page. The annotator confirmed this for boivin2026 and chen2026 on
+  2026-12-22. In ramkhalawan2026 (S-4) the printed number and the position
+  are the same on all 12 pages.
+- Cause: the worksheet, which is what the annotator fills in, does not
+  repeat the definition. Its hint for the column reads "Page of the PDF
+  where the anchor phrase appears", and its `ReadMe` tab asks for the quote
+  "and its page number". The printed number is a possible reading of both.
+  The definition is in `protocols/PROTOCOL.md`, which §7 has the annotator
+  study before Stage 1. The worksheet's `Example` tab and the corpus
+  annotations show positions (pages 3 and 10 for Jossin 2017, which is
+  printed on pages 481 to 495), but nothing says so where the value is
+  entered.
+- Conversion: PDF position = recorded page minus the paper's offset.
+  - boivin2026: 516. The extracted text of PDF pages 1 to 13 holds the
+    printed numbers 517 to 529, and all 32 H0 values lie within that range.
+    Pages 14 to 27 hold no printed number.
+  - chen2026: 1583. PDF page 1 is a cover page outside the printed
+    numbering, and the extracted text of pages 2 to 20 holds the printed
+    numbers 1585 to 1603. The page labels of this PDF are one higher than
+    the printed numbers, so the labels in `study/canonical/chen2026.json`
+    do not give the conversion.
+  - ramkhalawan2026: 0.
+  - marques2025: not yet known. The paper has no canonical text record. All
+    eight `page` values of its H0 lie within the printed range of the
+    article, 323 to 333. The offset is added to this entry when the text is
+    extracted.
+- Decision by the study lead (2026-12-30):
+  1. No sealed file is changed.
+  2. The annotator is given no instruction about page numbering before all
+     H1 files are sealed. The remaining H0 passes and the self-reviews are
+     therefore expected to record the printed number as well, so a `page`
+     that differs between the H0 and the H1 of a paper is a change the
+     annotator made.
+  3. The analysis works with PDF positions. A script converts a printed
+     page number with the paper's offset in the copies prepared for the
+     provenance-blind comparison of §11.1, before the study lead receives
+     them, because a printed number would show that a file comes from a
+     manual pass. Spans are located by their key phrase; §11.2 uses the page
+     only to choose between occurrences of a phrase that is found more than
+     once. After the conversion, a manual file and an AI file that cite the
+     same page hold the same value, so the difference between the two
+     numbers is not a disagreement and is not coded (§11.5).
+  4. The ledger entry of each sealed manual pass states which number its
+     `page` values hold and gives the paper's offset. S-2, S-3 and S-4
+     already do; their offsets were checked against the printed numbers in
+     the canonical text on 2026-12-30 (see AI use). S-1 does not: its
+     offset is recorded in this entry, and the ledger entry is not edited.
+- Open, to be settled before the study tag. A ruling on how reviewers read
+  `page`, and on how page flags and page edits are counted, can go in
+  `study/RULINGS.md`, which is supplied to every review route (§4). The
+  annotator is not shown such a ruling before all H1 files are sealed
+  (decision 2).
+  1. Interactive review (RI) reads H1. In a paper whose offset is not 0, a
+     reviewer that takes the `page` values of H1 as PDF positions would
+     flag every one of them, and `protocols/REVIEW_PROTOCOL.md` §2.2.1
+     makes a wrong page a blocking defect. The flags and the edits that
+     follow would enter the review outcomes of §11.6, including the flag
+     acceptance rate of primary endpoint E3.
+  2. Human review (RH) runs the other way. The AI draft records PDF
+     positions, and the annotator, who records printed numbers, may change
+     them.
+  3. The files that RI and RH produce can hold either number, or both in
+     one file. So can a washout re-annotation made after the annotator has
+     been told of the difference. How the conversion of decision 3 treats
+     such a file, and a value that is not a printed number (boivin2026 has
+     pages without one), is not decided. In marques2025, boivin2026 and
+     chen2026 the printed range lies far above the PDF positions, so a
+     value shows which number it is. That need not hold for a later paper.
+- Open at release (§13): the study annotations are merged into
+  `annotations/`, where `page` is a PDF position. Whether the manual files
+  are converted for the release, or published with their offsets, is not
+  decided.
+- AI use: Claude Code found the convention while it checked the boivin2026
+  and chen2026 worksheets, with annotation text masked, before their seals.
+  On 2026-12-30 it checked the offsets of boivin2026, chen2026 and
+  ramkhalawan2026 against the page numbers in the extracted text, and
+  counted the `page` values of each sealed H0 that lie within the printed
+  range of the article. The checks printed counts and page positions, and
+  no annotation content.
